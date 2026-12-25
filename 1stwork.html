@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mumtahna Abedin Biva- CV</title>
+  <style>
+    /* =========================================
+       1. General Reset & Page Setup
+    ========================================= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      padding: 30px 15px;
+    }
+
+    /* Main CV Paper Container */
+    .cv-container {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 760px;
+      padding: 40px 48px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+      color: #111827;
+    }
+
+    /* =========================================
+       2. Top Avatar & Horizontal Lines
+    ========================================= */
+    .avatar-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .avatar-wrapper .line {
+      flex: 1;
+      height: 3px;
+      background-color: #072a5e;
+    }
+
+    .avatar-circle {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      border: 4px solid #072a5e;
+      background-color: #ffffff;
+      margin: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .avatar-circle svg {
+      width: 74px;
+      height: 74px;
+      fill: #072a5e;
+      margin-top: 10px;
+    }
+
+    /* =========================================
+       3. Header (Name, Title & Contact Info)
+    ========================================= */
+    .header-text {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .header-text h1 {
+      font-size: 2.3rem;
+      color: #072a5e;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .header-text h2 {
+      font-size: 1.2rem;
+      color: #1f2937;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .contact-info {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: #1f2937;
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .contact-item svg {
+      width: 16px;
+      height: 16px;
+      fill: #072a5e;
+    }
+
+    .separator {
+      color: #072a5e;
+      font-weight: bold;
+    }
+
+    /* =========================================
+       4. Divider Line & Section Headings
+    ========================================= */
+    hr.divider {
+      border: none;
+      height: 2.5px;
+      background-color: #072a5e;
+      margin: 18px 0;
+    }
+
+    .section {
+      margin-bottom: 6px;
+    }
+
+    /* Dark Blue Pill Badge */
+    .section-badge {
+      display: inline-block;
+      background-color: #072a5e;
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 6px 28px 6px 18px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      min-width: 190px;
+    }
+
+    .section-content {
+      font-size: 1rem;
+      line-height: 1.6;
+      padding-left: 6px;
+      color: #111827;
+    }
+
+    /* =========================================
+       5. Education, Lists & Personal Info
+    ========================================= */
+    .edu-item {
+      margin-bottom: 12px;
+    }
+
+    .edu-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .edu-item strong {
+      font-size: 1.03rem;
+      color: #111827;
+    }
+
+    ul.custom-list {
+      list-style: none;
+      padding-left: 4px;
+    }
+
+    ul.custom-list li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 6px;
+    }
+
+    ul.custom-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: -1px;
+      color: #072a5e;
+      font-size: 1.25rem;
+      font-weight: bold;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: baseline;
+    }
+
+    .info-label {
+      width: 135px;
+      font-weight: 500;
+    }
+
+    /* =========================================
+       6. Footer Star Design
+    ========================================= */
+    .footer-star {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 26px;
+    }
+
+    .footer-star .line {
+      flex: 1;
+      height: 2.5px;
+      background-color: #072a5e;
+    }
+
+    .footer-star svg {
+      width: 22px;
+      height: 22px;
+      fill: #072a5e;
+      margin: 0 14px;
+    }
+
+    /* =========================================
+       7. Mobile Responsive & Print PDF Setup
+    ========================================= */
+    @media (max-width: 600px) {
+      .cv-container {
+        padding: 25px 20px;
+      }
+
+      .header-text h1 {
+        font-size: 1.8rem;
+      }
+
+      .info-label {
+        width: 115px;
+      }
+    }
+
+    @media print {
+      body {
+        background-color: #ffffff;
+        padding: 0;
+      }
+
+      .cv-container {
+        box-shadow: none;
+        padding: 15px 25px;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="cv-container">
+
+    <!-- Top Avatar Section -->
+    <div class="avatar-wrapper">
+      <div class="line"></div>
+      <div class="avatar-circle" aria-label="Profile Avatar">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-4.42 0-8 2.24-8 5v3h16v-3c0-2.76-3.58-5-8-5z"/>
+        </svg>
+      </div>
+      <div class="line"></div>
+    </div>
+
+    <!-- Header Section -->
+    <header class="header-text">
+      <h1>Mumtahna Abedin Biva </h1>
+      <h2>Computer Science Student</h2>
+      <div class="contact-info">
+        <!-- Location -->
+        <span class="contact-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>
+          </svg>
+          Dhaka, Bangladesh
+        </span>
+        <span class="separator">|</span>
+        <!-- Phone -->
+        <span class="contact-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.24 1.01l-2.21 2.2z"/>
+          </svg>
+          +880 1747788047
+        </span>
+        <span class="separator">|</span>
+        <!-- Email -->
+        <span class="contact-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+          mumtahnaa@gmail.com
+        </span>
+      </div>
+    </header>
+
+    <hr class="divider">
+
+    <!-- Career Objective Section -->
+    <section class="section">
+      <div class="section-badge">Career Objective</div>
+      <div class="section-content">
+        <p>A motivated Computer Science student looking for opportunities to grow my skills.</p>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Education Section -->
+    <section class="section">
+      <div class="section-badge">Education</div>
+      <div class="section-content">
+        <div class="edu-item">
+          <strong>B.Sc. in Computer Science &amp; Engineering</strong><br>
+          Varendra University, Rajshahi &nbsp;|&nbsp; 2026 &ndash; Present
+        </div>
+        <div class="edu-item">
+          <strong>HSC</strong><br>
+          Agrani Collage&nbsp;|&nbsp; 2023 &ndash; 2024
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Technical Skills Section -->
+    <section class="section">
+      <div class="section-badge">Technical Skills</div>
+      <div class="section-content">
+        <ul class="custom-list">
+          <li>HTML, CSS, C, C++</li>
+        </ul>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Projects Section -->
+    <section class="section">
+      <div class="section-badge">Projects</div>
+      <div class="section-content">
+        <ul class="custom-list">
+          <li>Personal Portfolio Website</li>
+          <li>Student Management System</li>
+        </ul>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Personal Information Section -->
+    <section class="section">
+      <div class="section-badge">Personal Information</div>
+      <div class="section-content">
+        <ul class="custom-list">
+          <li>
+            <div class="info-row">
+              <span class="info-label">Date of Birth</span>
+              <span>: 26 september 2006</span>
+            </div>
+          </li>
+          <li>
+            <div class="info-row">
+              <span class="info-label">Nationality</span>
+              <span>: Bangladeshi</span>
+            </div>
+          </li>
+          <li>
+            <div class="info-row">
+              <span class="info-label">Languages</span>
+              <span>: Bangla, English</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <!-- Reference Section -->
+    <section class="section">
+      <div class="section-badge">Reference</div>
+      <div class="section-content">
+        <p>Available upon request.</p>
+      </div>
+    </section>
+
+    <!-- Bottom Footer Star -->
+    <div class="footer-star">
+      <div class="line"></div>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2l2.92 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.08-1.01L12 2z"/>
+      </svg>
+      <div class="line"></div>
+    </div>
+
+  </main>
+
+</body>
+</html>
